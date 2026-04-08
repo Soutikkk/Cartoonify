@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartoonify Image</title>
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Modern font for premium look -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Main Application Card -->
+        <div class="card">
+            <h1>Cartoonify Your Photos✨</h1>
+            <p class="subtitle">Turn any image into a cartoon instantly</p>
+            
+            <!-- Upload Area Section -->
+            <div class="upload-area" id="upload-area">
+                <input type="file" id="file-input" accept="image/png, image/jpeg, image/jpg, image/webp" hidden>
+                
+                <div id="upload-content">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+                    </svg>
+                    <p>Click to browse or drag and drop</p>
+                    <span class="file-types">Supports PNG, JPG, JPEG, WEBP</span>
+                </div>
+                
+                <img id="preview-image" style="display: none;" alt="Preview Thumbnail">
+            </div>
+
+            <!-- Action Button -->
+            <button id="cartoonify-btn" disabled>
+                <span class="btn-text">Cartoonify Image</span>
+                <div class="spinner" id="spinner" style="display: none;"></div>
+            </button>
+
+            <!-- Result Area Section -->
+            <div class="result-area" id="result-area" style="display: none;">
+                <h3>Your Cartoonified Image</h3>
+                <div class="result-image-wrapper">
+                     <img id="result-image" src="" alt="Cartoonified Result">
+                </div>
+                <a id="download-btn" class="download-btn" download="cartoonified.jpg">Download Image</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Link to external script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
